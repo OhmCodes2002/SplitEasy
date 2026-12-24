@@ -1,0 +1,30 @@
+{
+  "name": "spliteasy",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm --workspace=@spliteasy/api run dev\" \"npm --workspace=@spliteasy/web run dev\"",
+    "build": "npm --workspace=@spliteasy/shared run build && npm --workspace=@spliteasy/api run build && npm --workspace=@spliteasy/web run build",
+    "build:api": "npm --workspace=@spliteasy/shared run build && npm --workspace=@spliteasy/api run prisma:generate && npm --workspace=@spliteasy/api run build",
+    "build:web": "npm --workspace=@spliteasy/shared run build && npm --workspace=@spliteasy/web run build",
+    "start:api": "npm --workspace=@spliteasy/api run prisma:deploy && npm --workspace=@spliteasy/api run start",
+    "typecheck": "npm --workspace=@spliteasy/shared run typecheck && npm --workspace=@spliteasy/api run typecheck && npm --workspace=@spliteasy/web run typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "seed": "npm --workspace=@spliteasy/api run prisma:seed",
+    "test": "npm --workspace=@spliteasy/shared run test && npm --workspace=@spliteasy/api run test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.22.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1"
+  }
+}

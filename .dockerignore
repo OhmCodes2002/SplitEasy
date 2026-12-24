@@ -1,0 +1,13 @@
+node_modules
+**/dist
+.git
+.github
+.env
+**/.env
+**/.env.*
+!apps/api/.env.example
+!apps/web/.env.example
+apps/web/src
+coverage
+playwright-report
+test-results

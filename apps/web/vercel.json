@@ -1,0 +1,15 @@
+{
+  "installCommand": "npm --prefix ../.. ci",
+  "buildCommand": "npm --prefix ../.. run build:web",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://spliteasy-api.onrender.com/api/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
